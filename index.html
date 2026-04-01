@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H3XGROUP - Official Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* إعدادات الألوان والخطوط */
+        :root {
+            --bg-color: #000000;
+            --card-bg: #ffffff;
+            --text-color: #ffffff;
+            --accent-red: #E1306C; /* Instagram Red */
+            --accent-green: #25D366; /* WhatsApp Green */
+            --border-style: 1px solid #333;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* الترحيب */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: var(--border-style);
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text {
+            color: #888;
+            font-size: 1.2rem;
+        }
+
+        /* أزرار التواصل */
+        .contact-container {
+            margin: 30px 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .instagram { background-color: var(--accent-red); }
+        .whatsapp { background-color: var(--accent-green); }
+
+        /* معرض الصور Slider */
+        .slider-section {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .slider-title {
+            color: #fff;
+            margin-bottom: 20px;
+            border-left: 3px solid #fff;
+            padding-left: 10px;
+            display: inline-block;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #444;
+            border-radius: 10px;
+            background: #111;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        /* أسهم التنقل */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        .nav-btn:hover { background: rgba(255,255,255,0.3); }
+
+        /* قسم المنتجات (5 خانات) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 90%;
+            margin-bottom: 50px;
+        }
+
+        .product-box {
+            background: #000;
+            border: var(--border-style);
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .product-box:hover {
+            border-color: #fff;
+        }
+
+        .product-box img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>H3XGROUP</h1>
+        <p class="welcome-text">اهلا بكم مع H3XGROUP</p>
+        
+        <div class="contact-container">
+            <a href="https://www.instagram.com/h3x.group?igsh=YzU3bmdlNTVzbzN4" class="btn instagram" target="_blank">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://wa.me/9647764646451" class="btn whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- خانة إضافة صورة الواجهة (Main Image) -->
+    <section class="slider-section">
+        <h2 class="slider-title">Main Display</h2>
+        <div class="slider-wrapper">
+            <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <div class="slides" id="slider">
+                <!-- يمكنك استبدال الصور هنا بروابط صورك -->
+                <div class="slide" style="background-image: url('https://via.placeholder.com/800x450/111/fff?text=Main+Image+1')"></div>
+                <div class="slide" style="background-image: url('https://via.placeholder.com/800x450/222/fff?text=Main+Image+2')"></div>
+            </div>
+            <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- خانات المنتجات الـ 5 -->
+    <h2 style="margin-bottom: 20px;">OUR PRODUCTS</h2>
+    <div class="products-grid">
+        <div class="product-box">
+            <img src="https://via.placeholder.com/150" alt="Product 1">
+            <div class="product-name">Product Item 1</div>
+        </div>
+        <div class="product-box">
+            <img src="https://via.placeholder.com/150" alt="Product 2">
+            <div class="product-name">Product Item 2</div>
+        </div>
+        <div class="product-box">
+            <img src="https://via.placeholder.com/150" alt="Product 3">
+            <div class="product-name">Product Item 3</div>
+        </div>
+        <div class="product-box">
+            <img src="https://via.placeholder.com/150" alt="Product 4">
+            <div class="product-name">Product Item 4</div>
+        </div>
+        <div class="product-box">
+            <img src="https://via.placeholder.com/150" alt="Product 5">
+            <div class="product-name">Product Item 5</div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slider = document.getElementById('slider');
+        const slides = document.querySelectorAll('.slide');
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            
+            slider.style.transform = `translateX(${currentSlide * 100}%)`;
+        }
+    </script>
+
+</body>
+</html>
